@@ -11,7 +11,7 @@ export function header(s) {
     `<span class="dot ${i < s.found.length ? "on" : ""}"></span>`).join("");
   return `<header>
     <div class="title"><h1>THE SECOND OVEN</h1>
-    <p>Flour Lane · bakery 2/24 · find ${FINDS_PER_BAKERY} changed details before Piotr does</p></div>
+    <p>${s.district || "Flour Lane · bakery 2/24"} · find ${FINDS_PER_BAKERY} changed details before Piotr does</p></div>
     <div class="hud"><div class="found">FOUND ${dots}</div>
     <div class="nums"><b>${left} LEFT</b><b>${s.pts.toLocaleString()} PTS</b>
     <b class="${s.pressure ? "red" : ""}">${s.clock}</b></div>

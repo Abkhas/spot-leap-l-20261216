@@ -12,8 +12,15 @@ const jar = (x, label, c) =>
 export function scene(variant, found, opts = {}) {
   const t = variant === 1;
   const night = opts.night;
-  const wall = night ? "#3d3358" : "#f7dfae";
-  const wall2 = night ? "#57497c" : "#f3cd8b";
+  const THEMES = {
+    flour: ["#f7dfae", "#f3cd8b", "FLOUR"],
+    kiln: ["#f2c9a0", "#e0a878", "KILN"],
+    night: ["#3d3358", "#57497c", "NIGHT"],
+    harbour: ["#cfe8dd", "#a8d0bc", "HARBOUR"],
+  };
+  const theme = THEMES[opts.theme] || THEMES.flour;
+  const wall = night ? "#3d3358" : theme[0];
+  const wall2 = night ? "#57497c" : theme[1];
   const rings = DIFFS.filter(d => found.includes(d.id)).map(d =>
     `<g><circle cx="${d.x}" cy="${d.y}" r="27" fill="none" stroke="#1e9e62" stroke-width="4.5"/><circle cx="${d.x + 24}" cy="${d.y - 24}" r="11" fill="#1e9e62"/><text x="${d.x + 24}" y="${d.y - 20}" font-size="12" font-weight="800" text-anchor="middle" fill="#fff">${d.id}</text></g>`).join("");
   const flags = ["#c94f42", "#e9b44c", "#3e7d6b", "#e9b44c", t ? "#2a9d8f" : "#e9b44c", "#c94f42", "#3e7d6b"]
@@ -33,7 +40,7 @@ export function scene(variant, found, opts = {}) {
   ${t ? `<g transform="translate(390,102)"><ellipse rx="11" ry="7" fill="#6b8cae"/><circle cx="10" cy="-5" r="5.5" fill="#87aacd"/><path d="M15,-5 l7,2 l-7,3 z" fill="#e9b44c"/><path d="M-10,0 l-11,-6 M-10,2 l-12,2" stroke="#4a6a8a" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="-6" r="1.6" fill="#122"/></g>` : ""}
   <!-- sign -->
   <g><rect x="148" y="26" width="196" height="46" rx="12" fill="#fff6e3" stroke="#a33b2e" stroke-width="4"/>
-  <text x="246" y="59" font-size="31" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#7a2d20" font-family="Georgia,serif">FLOUR ${t ? "LANF" : "LANE"}</text></g>
+  <text x="246" y="59" font-size="31" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#7a2d20" font-family="Georgia,serif">${theme[2]} ${t ? "LANF" : "LANE"}</text></g>
   <path d="M140,66 q106,26 212,0" stroke="#8a5a2b" stroke-width="2.5" fill="none"/>${flags}
   <!-- oven -->
   <g><path d="M26,252 v-96 a48,48 0 0 1 96,0 v96 z" fill="#9c4a2f"/><path d="M26,252 v-96 a48,48 0 0 1 96,0 v96" fill="none" stroke="#6e3018" stroke-width="5"/>
