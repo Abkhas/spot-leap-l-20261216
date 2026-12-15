@@ -1,0 +1,32 @@
+*{box-sizing:border-box;margin:0;font-family:Georgia,'Times New Roman',serif}
+body{background:#f3e2c2;color:#3a2410;width:1024px;height:640px;overflow:hidden;padding:10px 14px}
+header{display:flex;justify-content:space-between;align-items:flex-start;height:56px}
+h1{font-size:30px;letter-spacing:1px;color:#5b2d12}
+.title p{font-size:15.5px;color:#7a5a34;margin-top:2px}
+.hud{text-align:right}
+.found{font-size:13px;font-weight:700;letter-spacing:2px;color:#7a5a34}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#d8c49c;margin-left:3px;vertical-align:-1px}
+.dot.on{background:#1e9e62}
+.nums{display:flex;gap:26px;justify-content:flex-end;font-size:19px;margin-top:3px}
+.nums .red{color:#c0392b}
+.timerbar{height:8px;background:#e3d0a8;border-radius:4px;margin-top:5px;width:340px;margin-left:auto}
+.timerbar i{display:block;height:100%;background:linear-gradient(90deg,#e67e22,#c0392b);border-radius:4px}
+.panels{display:flex;gap:12px}
+.panel{border:4px solid #a96f3a;border-radius:16px;overflow:hidden;line-height:0;background:#f7dfae}
+.panel svg{width:486px;height:284px;display:block}
+.panel.pressure{border-color:#c0392b;box-shadow:0 0 0 3px #c0392b55}
+.caption{text-align:center;font-style:italic;font-size:16.5px;padding:5px 0 4px;color:#5b3a17}
+.decision{display:flex;gap:10px}
+.box{flex:1;border-radius:12px;padding:9px 12px;color:#fff;min-height:88px}
+.box h2{font-size:16.5px;line-height:1.25}
+.box p{font-size:13px;opacity:.94;margin-top:4px;line-height:1.3}
+.stake{background:#1e7d4f;flex:1.25}.tools{background:#a93226;flex:1.35}.race{background:#3d2b1a}
+.ev{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.chip{background:#ffffff26;border-radius:8px;padding:2px 6px;font-size:12px}
+.chip small{display:block;font-size:10.5px;opacity:.9}
+.racebar{height:12px;background:#ffffff2e;border-radius:6px;margin-top:7px;position:relative;overflow:hidden}
+.racebar i{position:absolute;left:0;height:6px}
+.racebar .you{top:0;background:#2ecc71}.racebar .pio{bottom:0;background:#e74c3c}
+footer{text-align:center;font-size:13.5px;font-weight:700;margin-top:6px;color:#5b3a17;line-height:1.45}
+footer span{font-weight:400;font-size:12.5px;color:#8a6a42}
